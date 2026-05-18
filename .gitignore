@@ -1,0 +1,7 @@
+.venv
+.idea
+__pycache__
+test.py
+test_getter.py
+alarms.json
+alarms.log
