@@ -2,7 +2,7 @@
 OPC_SERVER = "opc.tcp://10.168.1.5:4840"
 
 # files
-ALARM_FILE = "alarms.json"
+ALARM_FILE = r"C:\Users\Administrator\PycharmProjects\duoning_opc\alarms.json"
 LOGFILE = r"C:\Users\Administrator\PycharmProjects\duoning_opc\alarms.log"
 ALARMS_LOG_FILE = r"C:\Users\Administrator\PycharmProjects\duoning_opc\checker.log"
 
