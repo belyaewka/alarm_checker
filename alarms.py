@@ -1,10 +1,9 @@
 import asyncio
 from asyncua import Client
-from config import OPC_SERVER, ALARMS_LIST, COMMON_ALARM_ID, ALARM_FILE, ALARMS_LOG_FILE
+from config import OPC_SERVER, ALARMS_LIST, COMMON_ALARM_ID, ALARM_FILE, ALARMS_LOG_FILE, ALARM_CHECKER_DELAY
 import logging
 import aiofiles
 import json
-
 
 logging.basicConfig(filename=ALARMS_LOG_FILE,
                     format='%(asctime)s '
@@ -71,8 +70,14 @@ async def save_to_json(data, filename=ALARM_FILE):
 
 
 async def alarms_main():
-    alarm_data = await response_constructor()
-    await save_to_json(alarm_data)
+    while True:
+        try:
+            alarm_data = await response_constructor()
+            await save_to_json(alarm_data)
+        except Exception as e:
+            logger.error(f'An error occured while alam checker is running {e.__class__.__name__}')
+
+        await asyncio.sleep(ALARM_CHECKER_DELAY)
 
 
 if __name__ == "__main__":

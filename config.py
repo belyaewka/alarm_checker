@@ -6,6 +6,8 @@ ALARM_FILE = r"C:\Users\Administrator\PycharmProjects\duoning_opc\alarms.json"
 LOGFILE = r"C:\Users\Administrator\PycharmProjects\duoning_opc\alarms.log"
 ALARMS_LOG_FILE = r"C:\Users\Administrator\PycharmProjects\duoning_opc\checker.log"
 
+ALARM_CHECKER_DELAY = 15
+
 # Sound and Alarm Light Active
 COMMON_ALARM_ID = 'ns=4;i=1626'
 
