@@ -4,6 +4,7 @@ from config import OPC_SERVER, ALARMS_LIST, COMMON_ALARM_ID, ALARM_FILE, ALARMS_
 import logging
 import aiofiles
 import json
+from datetime import datetime
 
 logging.basicConfig(filename=ALARMS_LOG_FILE,
                     format='%(asctime)s '
@@ -48,6 +49,10 @@ async def alarm_processing() -> tuple:
 
 
 async def response_constructor() -> dict:
+    # timestamp
+    now = datetime.now()
+    dt = now.strftime("%d-%m-%Y %H:%M:%S")
+
     # get actual values
     com_al, alarm_list = await alarm_processing()
 
@@ -55,7 +60,7 @@ async def response_constructor() -> dict:
     alarms_string: str = ", ".join(alarm_list)
 
     # construct API response
-    result_dict = {'com_al': com_al, 'active_alarms': alarms_string}
+    result_dict = {'dt': dt, 'com_al': com_al, 'active_alarms': alarms_string}
 
     return result_dict
 
